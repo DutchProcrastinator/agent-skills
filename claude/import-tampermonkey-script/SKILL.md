@@ -7,6 +7,7 @@ Import an existing Tampermonkey userscript into a new GitHub repository with GPL
 
 1. **Locate the userscript:**
    - Identify the `.user.js` file from the user's prompt or the current working directory. If none is found or multiple exist without a clear target, ask the user which file to import.
+   - Ensure the script filename ends with `.user.js` (rename it from `.js` to `.user.js` if needed so Tampermonkey recognizes it).
 
 2. **Add GPL-3.0 license:**
    - Check the script's folder for a `LICENSE` file. If missing, create a standard GNU General Public License v3.0 (`LICENSE`) file in the folder.
