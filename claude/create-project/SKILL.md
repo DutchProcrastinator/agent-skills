@@ -1,10 +1,10 @@
 ---
 name: create-project
-description: "Scaffold a new project (AGENTS.md, TASKS.md, DECISIONS.md, HANDOFF.md, README.md, .gitignore) and initialize a Git/GitHub repository from a project brief"
+description: "Scaffold a new project (AGENTS.md, CLAUDE.md, TASKS.md, DECISIONS.md, HANDOFF.md, README.md, .gitignore) and initialize a Git/GitHub repository from a project brief"
 ---
 
-> **Model Check:** Before reading, creating, or running anything, verify your current model and thinking/effort mode. If you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
-> "You are currently on [current model/mode], which burns extra quota just to scaffold a new project. Please switch to **Claude Haiku** (or **Sonnet** on low/standard effort) via `/model` and run `/create-project` again."
+> **Model Check:** Before reading, creating, or running anything, check your current model and thinking/effort mode. If you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
+> "Check your model to be sure — it should be **Claude Haiku** (or **Sonnet** on low/standard effort). You appear to be on [current model/mode], which burns extra quota just to scaffold a new project. Switch via `/model` and run `/create-project` again."
 
 Use the project description provided in the prompt to bootstrap a clean, ready-to-code project and repository:
 
@@ -20,12 +20,13 @@ Use the project description provided in the prompt to bootstrap a clean, ready-t
    - **Safety check:** If the target directory already contains `.git` or existing files, STOP and ask before overwriting or initializing anything.
 
 3. **Scaffold tailored project files** (populate every file using the project brief — avoid empty boilerplate):
-   - **`AGENTS.md`** (strictly **under 60 lines** so it stays lightweight on every turn; target ~30–45 lines initially):
+   - **`AGENTS.md`** (the source of truth; strictly **under 60 lines** so it stays lightweight on every turn; target ~30–45 lines initially):
      - Project overview (1-line purpose + tech stack).
      - Cold-start rules: read `HANDOFF.md` (if present), `TASKS.md`, and `DECISIONS.md` before exploring or editing.
      - State-sync rules: verify builds/tests first; keep `TASKS.md`, `DECISIONS.md`, `README.md`, and `HANDOFF.md` current.
      - Stack-specific coding standards and the rule to keep `AGENTS.md` strictly under 60 lines.
-     - Verification commands (or initial placeholder) and atomic Git commit hygiene.
+     - Verification commands (or initial placeholder) and atomic Git commit hygiene: make small commits after verified changes and always `git push` to `origin` without asking first (when a remote is configured).
+   - **`CLAUDE.md`** (Claude Code loads this file automatically, not `AGENTS.md`): contains exactly one line, `@AGENTS.md`, so Claude reads the shared rules without duplicating them.
    - **`TASKS.md`** (`# TASKS.md — Project State & Continuity Tracker`):
      - `## Current Focus`: Initial project bootstrap and first milestone from the brief.
      - `## Immediate Next Steps`: 2–4 concrete, ordered starter tasks derived from the brief.
@@ -41,7 +42,7 @@ Use the project description provided in the prompt to bootstrap a clean, ready-t
    - **`README.md`**:
      - Project title, concise description, planned features/scope, tech stack, initial setup/usage notes tailored to the stack, and a short pointer to the continuity docs (`AGENTS.md`, `TASKS.md`, `DECISIONS.md`, `HANDOFF.md`).
    - **`.gitignore`**:
-     - Appropriate ignores for the detected tech stack (e.g., Python, Node/JS, Rust, .NET, etc.) plus common OS/editor/secrets files (`.DS_Store`, `*.swp`, `.env`, `.env.local`, `.vscode/`, `.idea/`).
+     - Appropriate ignores for the detected tech stack (e.g., Python, Node/JS, Rust, .NET, etc.) plus common OS/editor/secrets files (`.DS_Store`, `*.swp`, `.env`, `.env.local`, `.vscode/`, `.idea/`, `.claude/settings.local.json`).
    - **`LICENSE`**:
      - Always create a `GPL-3.0-or-later` `LICENSE` (using the current year and `git config user.name`).
 
@@ -56,5 +57,5 @@ Use the project description provided in the prompt to bootstrap a clean, ready-t
 
 5. **Reply concisely:**
    - Summarize the project path, created files, Git/remote status (or ask the GitHub visibility question if not yet specified), and the #1 **Next Step**.
-   - End your message with this exact bold reminder:
-     "**Project scaffolded — open `<project-path>` when ready to code. Stay on `Haiku` / standard `Sonnet` for straightforward work, or switch to `Opus` via `/model` in a fresh session for complex architecture. Use `/open-project` at the start of future sessions and `/close-project` (or `/prepare-project` → `/close-project`) when wrapping up.**"
+   - End your message with this exact bold line:
+     "**Scaffolded — open `<project-path>` to start. Use `/open-project` next session and `/close-project` when wrapping up.**"

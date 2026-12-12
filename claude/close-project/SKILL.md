@@ -1,14 +1,10 @@
 ---
 name: close-project
-description: "Verify Git checkpoint, inspect diff summary, update CLAUDE.md/README.md, and generate a compact HANDOFF.md before closing"
+description: "Verify Git checkpoint, inspect diff summary, update AGENTS.md/README.md, generate a compact HANDOFF.md, and commit & push before closing"
 ---
 
-> **Model Check:** Before reading or editing any files, verify your current model and thinking/effort mode. This skill must ONLY run on **Claude Haiku** (or **Claude Sonnet** on low/standard effort):
-> - **If this is a fresh session** and you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
->   "You are currently on [current model/mode], which burns extra quota for handoff updates. Please switch to **Claude Haiku** (or **Sonnet** on low/standard effort) via `/model` and run `/close-project` again."
-> - **If this is an ongoing session** and you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
->   "Do not run `/close-project` in an ongoing [current model/mode] session (and do not switch models mid-chat). Instead: if your prompt cache is still warm and there is unwritten context, run `/prepare-project` here and paste the output into a fresh session (`/clear` or new session) on **Claude Haiku** (or **Sonnet** on low/standard effort); otherwise start a fresh session on **Haiku** (or low/standard **Sonnet**) and run `/close-project` directly."
-> - **If you ARE on Claude Haiku (or Sonnet on low/standard effort)**, proceed directly (whether this is an existing session or a fresh one).
+> **Model Check:** Before reading or editing any files, check your current model and thinking/effort mode. This skill must ONLY run on **Claude Haiku** (or **Claude Sonnet** on low/standard effort). If you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
+> "Check your model to be sure — it should be **Claude Haiku** (or **Sonnet** on low/standard effort). You appear to be on [current model/mode], which burns extra quota for handoff updates. Switch via `/model` and run `/close-project` again. If your prompt cache is still warm and there is unwritten context, run `/prepare-project` first and paste its output into the fresh session."
 
 Before wrapping up this session, perform these steps cleanly and concisely:
 
@@ -17,7 +13,7 @@ Before wrapping up this session, perform these steps cleanly and concisely:
    - Incorporate any pasted `Context from previous session` (e.g. from `/prepare-project`) if provided in the prompt.
    - If there are uncommitted working changes, ask me if I want to commit them (or reset failed experiments) before writing the handoff, or explicitly note them as uncommitted in `HANDOFF.md`.
 
-2. **Update `CLAUDE.md` (or `AGENTS.md` if the repo uses it; create a minimal `CLAUDE.md` if neither exists):**
+2. **Update `AGENTS.md` (the source of truth; create a minimal one if missing, and create `CLAUDE.md` containing only `@AGENTS.md` if it does not exist):**
    - Only add or update permanent architectural decisions, new build/test commands, or strict coding conventions discovered in this session.
    - Keep the entire file strictly under 60 lines since it loads into context on every request. If new entries would push it over 60 lines, merge or remove outdated rules first. Never put temporary task status here.
 
@@ -33,4 +29,8 @@ Before wrapping up this session, perform these steps cleanly and concisely:
      - **Current State:** Any failing tests, broken builds, known bugs, or uncommitted Git changes.
      - **Next Step:** The exact next task to tackle and the 1–3 specific files needed for it.
 
-Keep your final chat response to a 2-sentence confirmation once the files are saved.
+5. **Commit & push handoff updates (when a remote is configured):**
+   - Stage and commit only the updated continuity docs (`AGENTS.md`, `CLAUDE.md`, `README.md`, `HANDOFF.md`, plus `TASKS.md`/`DECISIONS.md` if modified) with a concise commit message (e.g., `docs: update session handoff`) — do not stage unrelated changes the user chose to leave uncommitted in step 1.
+   - If a Git remote (e.g., `origin`) is configured and there are unpushed commits, run `git push` without asking first. Skip pushing if the repo is local-only.
+
+Keep your final chat response to a 2-sentence confirmation once the files are saved (and pushed, if a remote is configured).

@@ -15,7 +15,7 @@ description: "Emit a 1-turn, zero-tool handoff snippet (while cache is warm) to 
 /close-project
 Context from previous session:
 - Committed / completed: <short summary, or note uncommitted changes>
-- Decisions / gotchas (for CLAUDE.md / AGENTS.md / README.md): <permanent rules/changes, or "none">
+- Decisions / gotchas (for AGENTS.md / README.md): <permanent rules/changes, or "none">
 - Open issues: <failing tests, bugs, blockers, or "none">
 - Next step: <exact task> (files: <1-3 file paths>)
 ```
