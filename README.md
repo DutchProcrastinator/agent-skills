@@ -1,4 +1,4 @@
-# AI Skills
+# Agent Skills
 
 Custom project-workflow and Tampermonkey skills for **Antigravity** (`~/.gemini/config/skills/`), **Claude** (`~/.claude/skills/`), and **VS Code Copilot** (`~/.copilot/skills/`).
 
