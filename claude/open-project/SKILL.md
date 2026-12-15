@@ -3,9 +3,6 @@ name: open-project
 description: "Resume work in a fresh Claude session using HANDOFF.md without scanning the whole codebase"
 ---
 
-> **Model Check:** Before reading or editing any files, check your current model and thinking/effort mode. If you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
-> "Check your model to be sure — it should be **Claude Haiku** (or **Sonnet** on low/standard effort). You appear to be on [current model/mode], which burns extra quota just to read your handoff. Switch via `/model` and run `/open-project` again."
-
 To get up to speed quickly and save context tokens:
 
 1. **Check Git state:** Run `git status -s` to verify whether any uncommitted changes remain from the previous session. Do not scan or search the entire repository.

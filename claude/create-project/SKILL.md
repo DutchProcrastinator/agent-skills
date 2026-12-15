@@ -3,9 +3,6 @@ name: create-project
 description: "Scaffold a new project (AGENTS.md, CLAUDE.md, TASKS.md, DECISIONS.md, HANDOFF.md, README.md, .gitignore) and initialize a Git/GitHub repository from a project brief"
 ---
 
-> **Model Check:** Before reading, creating, or running anything, check your current model and thinking/effort mode. If you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
-> "Check your model to be sure — it should be **Claude Haiku** (or **Sonnet** on low/standard effort). You appear to be on [current model/mode], which burns extra quota just to scaffold a new project. Switch via `/model` and run `/create-project` again."
-
 Use the project description provided in the prompt to bootstrap a clean, ready-to-code project and repository:
 
 1. **Parse the project brief:**
@@ -15,8 +12,8 @@ Use the project description provided in the prompt to bootstrap a clean, ready-t
 2. **Resolve target directory safely:**
    - If I specified a path, use it.
    - Otherwise, check `pwd`:
-     - If the current working directory is an **empty** directory and is NOT `$HOME` or `$HOME/Projects`, initialize in place.
-     - Otherwise, create and use `~/Projects/<slug>` (creating `~/Projects` if needed).
+     - If the current working directory is an **empty** directory and is NOT `$HOME` or `$HOME/Documents/Projects`, initialize in place.
+     - Otherwise, create and use `~/Documents/Projects/<slug>` (creating `~/Documents/Projects` if needed).
    - **Safety check:** If the target directory already contains `.git` or existing files, STOP and ask before overwriting or initializing anything.
 
 3. **Scaffold tailored project files** (populate every file using the project brief — avoid empty boilerplate):

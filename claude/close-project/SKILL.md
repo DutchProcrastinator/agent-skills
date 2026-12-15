@@ -3,9 +3,6 @@ name: close-project
 description: "Verify Git checkpoint, inspect diff summary, update AGENTS.md/README.md, generate a compact HANDOFF.md, and commit & push before closing"
 ---
 
-> **Model Check:** Before reading or editing any files, check your current model and thinking/effort mode. This skill must ONLY run on **Claude Haiku** (or **Claude Sonnet** on low/standard effort). If you are on **Claude Opus** (or a high-effort/extended-thinking mode), STOP immediately (zero tools/edits) and print only:
-> "Check your model to be sure — it should be **Claude Haiku** (or **Sonnet** on low/standard effort). You appear to be on [current model/mode], which burns extra quota for handoff updates. Switch via `/model` and run `/close-project` again. If your prompt cache is still warm and there is unwritten context, run `/prepare-project` first and paste its output into the fresh session."
-
 Before wrapping up this session, perform these steps cleanly and concisely:
 
 1. **Verify Git checkpoint & inspect changes:**
