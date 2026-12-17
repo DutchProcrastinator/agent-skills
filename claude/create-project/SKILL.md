@@ -32,7 +32,7 @@ Use the project description provided in the prompt to bootstrap a clean, ready-t
    - **`DECISIONS.md`** (`# DECISIONS.md — Architecture Decision Log`):
      - Format: `[YYYY-MM-DD] Decision — Reason`.
      - Seed with 1–3 initial decisions directly grounded in the project brief (stack, architecture, or scope). Do not invent unrequested decisions.
-   - **`HANDOFF.md`** (strictly **under 40 lines**, matching `/open-project` and `/close-project`):
+   - **`HANDOFF.md`** (strictly **under 40 lines**, matching `/close-project`):
      - `## Completed`: Scaffolded project continuity docs and initialized the Git repository.
      - `## Current State`: Clean working tree on `main` (note local-only or remote URL).
      - `## Next Step`: The #1 immediate implementation step from `TASKS.md` and the 1–3 files to create/edit first.
@@ -55,4 +55,4 @@ Use the project description provided in the prompt to bootstrap a clean, ready-t
 5. **Reply concisely:**
    - Summarize the project path, created files, Git/remote status (or ask the GitHub visibility question if not yet specified), and the #1 **Next Step**.
    - End your message with this exact bold line:
-     "**Scaffolded — open `<project-path>` to start. Use `/open-project` next session and `/close-project` when wrapping up.**"
+     "**Scaffolded — open `<project-path>` to start. Start the next session as usual (HANDOFF.md is read automatically) and use `/close-project` when wrapping up.**"
