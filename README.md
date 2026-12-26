@@ -5,7 +5,7 @@ Custom project-workflow and Tampermonkey skills for **Antigravity** (`~/.gemini/
 ## Structure
 
 - `antigravity/` — Skills for Antigravity (`create-project`, `prepare-project`, `open-project`, `close-project`, `new-tampermonkey-script`, `import-tampermonkey-script`)
-- `claude/` — Skills for Claude Code (`create-project`, `prepare-project`, `close-project`, `new-tampermonkey-script`, `import-tampermonkey-script`)
+- `claude/` — Skills for Claude Code (`create-project`, `prepare-project`, `close-project`, `prepclear`, `new-tampermonkey-script`, `import-tampermonkey-script`)
 - `vscode/` — Skills for VS Code Copilot (`create-project`, `prepare-project`, `open-project`, `close-project`, `new-tampermonkey-script`, `import-tampermonkey-script`)
 
 ## License
