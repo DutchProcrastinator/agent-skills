@@ -33,7 +33,7 @@ In `HANDOFF.md`, put the note at the top in one section, `## Resume here`, repla
 
 ## 3. Write the note
 
-Aim for under 40 lines. Write for a reader who has not seen this conversation: full file paths within the project, exact commands and exact error text, no "as discussed". Leave out what the code, git log or project docs already show. Skip empty headings.
+Aim for under 40 lines. Write for a reader who has not seen this conversation: file paths relative to the project root (never absolute ones in `HANDOFF.md`, they contain the username), exact commands and exact error text, no "as discussed". Leave out what the code, git log or project docs already show. Skip empty headings.
 
 - **Goal:** what the user asked for, including their constraints and preferences from this conversation
 - **Done:** what is finished, and how it was verified (or that it was not)

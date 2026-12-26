@@ -1,13 +1,16 @@
 # HANDOFF.md
 
 ## Completed (2026-12-26)
-- New Claude Code skill `prepclear`, installed in `~/.claude/skills/prepclear/SKILL.md`: writes a resume note and clears the session (`keep` only saves, `resume` continues).
+- New skill `prepclear`: writes a resume note before a clear; `resume` continues. Versions in `claude/`, `agents/` (Codex, Grok, Cursor, Gemini CLI), `antigravity/` and `vscode/`, all installed.
 - Added `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `DECISIONS.md` and this file.
 
 ## Current State
-- `prepclear` is in `claude/prepclear/`, the same as the installed copy. There is no Antigravity or VS Code version.
-- Tested: its header is valid and `resume` works in a temporary folder. Not tested: saving a note, and the automatic clear (Claude desktop app only; elsewhere it asks the user to type `/clear`).
+- Claude Code: `keep` and `resume` work. The automatic clear is not tested.
+- Antigravity: `resume` works. Saving is not tested.
+- Grok and Gemini CLI find the skill, but it was not run: no usage left. Codex: not run for the same reason, and not confirmed that it finds the skill.
+- Cursor and VS Code Copilot: not tested; folders taken from their docs.
+- Of the VS Code Copilot skills, only `prepclear` is installed on this computer.
 
 ## Next Step
-- Test `/prepclear keep`, then `/prepclear`; fix what fails in both copies.
-- Files: `claude/prepclear/SKILL.md`, `~/.claude/skills/prepclear/SKILL.md`.
+- Do the checks in `TASKS.md`; fix problems in the repository and the installed copies.
+- Files: `claude/prepclear/SKILL.md`, `agents/prepclear/SKILL.md`.

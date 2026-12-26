@@ -1,3 +1,6 @@
 # TASKS.md
 
-- [ ] Test `prepclear`: `/prepclear keep` first and check the note, then `/prepclear` with its automatic clear.
+- [ ] Claude desktop app: run `/prepclear` and check that it clears by itself, then `/prepclear resume`.
+- [ ] Antigravity: run `/prepclear` in a chat and check the note (headless mode refused the git commands).
+- [ ] Codex and Grok: run `$prepclear` / `/prepclear`, then the same with `resume` (usage limit reached on 2026-12-26).
+- [ ] VS Code Copilot, Cursor and Gemini CLI: the same check.
