@@ -6,7 +6,7 @@ Custom project-workflow and Tampermonkey skills for **Antigravity** (`~/.gemini/
 
 - `agents/` — Skills for Codex, Grok, Cursor and Gemini CLI (`prepclear`, `pickup`)
 - `antigravity/` — Skills for Antigravity (`create-project`, `prepare-project`, `open-project`, `close-project`, `prepclear`, `pickup`, `new-tampermonkey-script`, `import-tampermonkey-script`)
-- `claude/` — Skills for Claude Code (`create-project`, `prepare-project`, `close-project`, `prepclear`, `pickup`, `bug-hunt`, `new-tampermonkey-script`, `import-tampermonkey-script`)
+- `claude/` — Skills for Claude Code (`create-project`, `prepare-project`, `close-project`, `prepclear`, `pickup`, `bug-hunt`, `worksession`, `new-tampermonkey-script`, `import-tampermonkey-script`)
 - `vscode/` — Skills for VS Code Copilot (`create-project`, `prepare-project`, `open-project`, `close-project`, `prepclear`, `pickup`, `new-tampermonkey-script`, `import-tampermonkey-script`)
 
 ## prepclear
@@ -32,6 +32,14 @@ Claude Code only. `/bug-hunt` looks for bugs, proves them and fixes them, and ke
 
 - `/bug-hunt report` only reports.
 - `/bug-hunt 100k src/` sets another limit and a focus.
+
+## worksession
+
+Claude Code only. Type `/worksession` after Claude has proposed some work: it approves that work and starts a new session for each task. Sessions need the Claude desktop app; elsewhere subagents are used.
+
+- `/worksession` runs the tasks one after another.
+- `/worksession parallel` runs them at the same time.
+- `/worksession 1 and 3` takes only those tasks.
 
 ## License
 

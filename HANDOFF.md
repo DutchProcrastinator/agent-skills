@@ -1,6 +1,7 @@
 # HANDOFF.md
 
 ## Completed (2027-01-01)
+- New Claude-only skill `worksession` (runs proposed work in new sessions), installed. Not tried in the desktop app yet.
 - New skill `pickup` (reads the handoff and resumes) in `claude/`, `agents/`, `antigravity/` and `vscode/`, all installed. `README.md` and `AGENTS.md` updated.
 
 ## Current State
