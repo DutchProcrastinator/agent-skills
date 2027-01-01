@@ -1,6 +1,7 @@
 # HANDOFF.md
 
 ## Completed (2027-01-01)
+- `create-project` (`claude/`, `antigravity/`, `vscode/`): new projects get a `TASKS.md` item to add the shared CI workflows later. Installed for Claude Code and Antigravity. Tried in Claude Code only (Python brief).
 - New Claude-only skill `worksession` (runs proposed work in new sessions), installed. Not tried in the desktop app yet.
 - New skill `pickup` (reads the handoff and resumes) in `claude/`, `agents/`, `antigravity/` and `vscode/`, all installed. `README.md` and `AGENTS.md` updated.
 

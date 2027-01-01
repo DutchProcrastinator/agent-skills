@@ -44,6 +44,26 @@ Use the project description provided in the prompt to bootstrap a clean, ready-t
      - Appropriate ignores for the detected tech stack (e.g., Python, Node/JS, Rust, .NET, etc.) plus common OS/editor/secrets files (`.DS_Store`, `*.swp`, `.env`, `.env.local`, `.vscode/`, `.idea/`).
    - **`LICENSE`**:
      - Always create a `GPL-3.0-or-later` `LICENSE` (using the current year and `git config user.name`).
+   - **Shared CI checks** (skip for `local only` projects): if the stack uses Python, Lua, userscripts or shell scripts, add one extra item per match to `## Immediate Next Steps` in `TASKS.md`: "When the first <test or script> exists, add `.github/workflows/<workflow>.yml`", with the caller file below it in a code block. Do **not** create the workflow file now: each shared workflow fails when it finds nothing to check.
+
+     | Add once the project has | `<workflow>` | Note |
+     |---|---|---|
+     | Python tests | `python-test` | Runs `python -m unittest` and installs nothing, so a `tests/` folder needs an `__init__.py`. For pytest or dependencies add `with:` and `pytest-version:` or `pip-install:`. |
+     | Lua tests (`tests/test_*.lua`) | `lua-test` | Runs them with LuaJIT. |
+     | Userscripts (`*.user.js`) | `userscript-check` | Syntax and `@version`. |
+     | Shell scripts | `shell-check` | Syntax and ShellCheck errors. |
+
+     ```yaml
+     name: <workflow>
+     on:
+       push:
+       pull_request:
+     permissions:
+       contents: read
+     jobs:
+       check:
+         uses: DutchProcrastinator/workflows/.github/workflows/<workflow>.yml@v1
+     ```
 
 4. **Initialize Git & handle GitHub repository:**
    - Inside the target directory, run `git init -b main`, stage all created files (`git add .`), and create the initial commit: `git commit -m "chore: initialize project scaffold"`.
