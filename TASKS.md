@@ -4,3 +4,4 @@
 - [ ] Antigravity: run `/prepclear` in a chat and check the note (headless mode refused the git commands).
 - [ ] Codex and Grok: run `$prepclear` / `/prepclear`, then the same with `resume` (usage limit reached on 2026-12-26).
 - [ ] VS Code Copilot, Cursor and Gemini CLI: the same check.
+- [ ] Claude Code: run `/pickup status` in an interactive session and check that it runs the Git commands; try `pickup` in the other tools too.
