@@ -4,10 +4,10 @@ Custom project-workflow and Tampermonkey skills for **Antigravity** (`~/.gemini/
 
 ## Structure
 
-- `agents/` — Skills for Codex, Grok, Cursor and Gemini CLI (`prepclear`)
-- `antigravity/` — Skills for Antigravity (`create-project`, `prepare-project`, `open-project`, `close-project`, `prepclear`, `new-tampermonkey-script`, `import-tampermonkey-script`)
-- `claude/` — Skills for Claude Code (`create-project`, `prepare-project`, `close-project`, `prepclear`, `bug-hunt`, `new-tampermonkey-script`, `import-tampermonkey-script`)
-- `vscode/` — Skills for VS Code Copilot (`create-project`, `prepare-project`, `open-project`, `close-project`, `prepclear`, `new-tampermonkey-script`, `import-tampermonkey-script`)
+- `agents/` — Skills for Codex, Grok, Cursor and Gemini CLI (`prepclear`, `pickup`)
+- `antigravity/` — Skills for Antigravity (`create-project`, `prepare-project`, `open-project`, `close-project`, `prepclear`, `pickup`, `new-tampermonkey-script`, `import-tampermonkey-script`)
+- `claude/` — Skills for Claude Code (`create-project`, `prepare-project`, `close-project`, `prepclear`, `pickup`, `bug-hunt`, `new-tampermonkey-script`, `import-tampermonkey-script`)
+- `vscode/` — Skills for VS Code Copilot (`create-project`, `prepare-project`, `open-project`, `close-project`, `prepclear`, `pickup`, `new-tampermonkey-script`, `import-tampermonkey-script`)
 
 ## prepclear
 
@@ -16,6 +16,15 @@ Saves a resume note so you can clear the chat without losing progress.
 - `/prepclear` saves the note. In the Claude desktop app it also clears the session; elsewhere you type `/clear` or start a new chat yourself.
 - `/prepclear resume` continues the work in the new chat.
 - In Codex, type `$prepclear` instead of `/prepclear`.
+
+## pickup
+
+Reads the project's handoff (`HANDOFF.md`, `TASKS.md`, `DECISIONS.md` and a `prepclear` note), checks it against Git and resumes the work.
+
+- `/pickup` continues with the next step.
+- `/pickup status` only reports where the work stands.
+- `/pickup <task>` does that task first.
+- In Codex, type `$pickup`.
 
 ## bug-hunt
 

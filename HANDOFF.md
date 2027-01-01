@@ -1,5 +1,8 @@
 # HANDOFF.md
 
+## Completed (2027-01-01)
+- New skill `pickup` (reads the handoff and resumes), identical in `claude/`, `agents/`, `antigravity/` and `vscode/`, all installed. Tried in Claude Code with `claude -p`: `status` changed nothing, the plain run did the next step. Not tried in the other tools.
+
 ## Completed (2026-12-26)
 - New skill `prepclear`: writes a resume note before a clear; `resume` continues. Versions in `claude/`, `agents/` (Codex, Grok, Cursor, Gemini CLI), `antigravity/` and `vscode/`, all installed.
 - Added `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `DECISIONS.md` and this file.
